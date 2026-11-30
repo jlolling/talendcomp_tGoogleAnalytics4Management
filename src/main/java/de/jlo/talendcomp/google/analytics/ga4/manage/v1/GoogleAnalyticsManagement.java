@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import com.google.analytics.admin.v1beta.Account;
 import com.google.analytics.admin.v1beta.AnalyticsAdminServiceClient;
@@ -69,6 +68,9 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 	
 	public void initializeAdminClient() throws Exception {
 		initializeAnalyticsClient();
+		// close a client from a previous initialization, otherwise its channel leaks
+		shutdownClient(analyticsAdmin);
+		analyticsAdmin = null;
 		AnalyticsAdminServiceSettings settings = AnalyticsAdminServiceSettings.newBuilder()
 				.setCredentialsProvider(FixedCredentialsProvider.create(getGoogleCredentials()))
 				.build();
@@ -286,16 +288,8 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 	@Override
 	public void close() {
 		info("Close clients");
-		if (analyticsAdmin != null) {
-			try {
-				analyticsAdmin.shutdown();
-				while (true) {
-					if (analyticsAdmin.awaitTermination(10000, TimeUnit.MILLISECONDS)) {
-						break;
-					}
-				}
-			} catch (Throwable t) {}
-		}
+		shutdownClient(analyticsAdmin);
+		analyticsAdmin = null;
 		super.close();
 	}
 
