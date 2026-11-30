@@ -53,18 +53,6 @@
 			<artifactId>google-auth-library-oauth2-http</artifactId>
 			<version>1.58.0</version>
 		</dependency>
-		<!-- runtime dependency of grpc-protobuf, needed explicitly in compile scope because the component plugin only collects compile scope jars -->
-		<dependency>
-			<groupId>io.grpc</groupId>
-			<artifactId>grpc-protobuf-lite</artifactId>
-			<version>1.85.1</version>
-			<exclusions>
-				<exclusion>
-					<groupId>com.google.protobuf</groupId>
-					<artifactId>protobuf-javalite</artifactId>
-				</exclusion>
-			</exclusions>
-		</dependency>
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-api</artifactId>
@@ -103,10 +91,12 @@
 			<plugin>
 				<groupId>de.cimt.talendcomp</groupId>
 				<artifactId>cimt-talendcomp-maven-plugin</artifactId>
-				<version>3.1</version>
+				<version>4.1</version>
 				<configuration>
 					<studioUserComponentFolder>${custom_component_folder}</studioUserComponentFolder>
 					<useTalendLibrariesMavenLocation>false</useTalendLibrariesMavenLocation>
+					<!-- runtime dependencies only needed for gRPC xDS/DirectPath, not used by the component -->
+					<jarExcludePattern>/dev/cel/|/com/google/android/annotations/|/grpc-(xds|services|googleapis|util)-|/re2j-|/threeten-extra-</jarExcludePattern>
 				</configuration>
 				<executions>
 					<execution>
