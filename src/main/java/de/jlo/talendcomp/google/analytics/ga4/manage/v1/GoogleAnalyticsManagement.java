@@ -73,7 +73,6 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 				.setCredentialsProvider(FixedCredentialsProvider.create(getGoogleCredentials()))
 				.build();
 		analyticsAdmin = AnalyticsAdminServiceClient.create(settings);
-		super.initializeAnalyticsClient();
 	}
 	
 	public void collectAccounts() throws Exception {
