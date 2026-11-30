@@ -28,6 +28,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.google.analytics.data.v1beta.BetaAnalyticsDataClient;
 import com.google.analytics.data.v1beta.BetaAnalyticsDataSettings;
+import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.auth.oauth2.GoogleCredentials;
 
@@ -71,12 +72,17 @@ public class GoogleAnalyticsBase {
 			if (jsonAuthFile == null) {
 				throw new Exception("json credential file is not set");
 			}
-			credentials = GoogleCredentials.fromStream(new FileInputStream(jsonAuthFile));
+			try (FileInputStream in = new FileInputStream(jsonAuthFile)) {
+				credentials = GoogleCredentials.fromStream(in);
+			}
 		}
 		return credentials;
 	}
-	
+
 	public void initializeAnalyticsClient() throws Exception {
+		// close a client from a previous initialization, otherwise its channel leaks
+		shutdownClient(analyticsDataClient);
+		analyticsDataClient = null;
 		BetaAnalyticsDataSettings betaAnalyticsDataSettings = BetaAnalyticsDataSettings.newBuilder()
 				.setCredentialsProvider(FixedCredentialsProvider.create(getGoogleCredentials()))
 				.build();
@@ -131,17 +137,27 @@ public class GoogleAnalyticsBase {
 		}
 	}
 
-	public void close() {
-		if (analyticsDataClient != null) {
+	/**
+	 * Shuts down a Google API client and waits until it is terminated.
+	 * Does nothing if the client is null. Errors are ignored.
+	 * @param client the client to shut down
+	 */
+	protected static void shutdownClient(BackgroundResource client) {
+		if (client != null) {
 			try {
-				analyticsDataClient.shutdown();
+				client.shutdown();
 				while (true) {
-					if (analyticsDataClient.awaitTermination(10000, TimeUnit.MILLISECONDS)) {
+					if (client.awaitTermination(10000, TimeUnit.MILLISECONDS)) {
 						break;
 					}
 				}
 			} catch (Throwable t) {}
 		}
+	}
+
+	public void close() {
+		shutdownClient(analyticsDataClient);
+		analyticsDataClient = null;
 	}
 
 }

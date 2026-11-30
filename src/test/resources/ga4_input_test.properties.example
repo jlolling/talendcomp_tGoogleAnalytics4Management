@@ -1,0 +1,18 @@
+# Copy this file to ~/ga4_input_test.properties and fill in your values.
+# The same file is used by the tests of tGoogleAnalytics4Input and tGoogleAnalytics4Management.
+# Another location can be set with: mvn test -Dga4.test.properties=/path/to/file
+# Without the file the tests are skipped.
+
+# required (used by both projects)
+credential.file=/path/to/service-account.json
+
+# used only by tGoogleAnalytics4Input
+property.id=123456789
+start.date=2026-01-01
+end.date=2026-11-01
+dimensions=country
+metrics=my_value = activeUsers/2
+dimension.filters=country!=United States
+metric.filters=my_value>1
+fetch.size=0
+timeout.seconds=240
