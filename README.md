@@ -10,7 +10,7 @@ Differences to the former component (tGoogleAnalyticsInput):
 
 ## Compatibility
 The component works with Talend Studio and with [Talaxie](https://talaxie.github.io/), the open source alternative to Talend Studio.
-Since version 1.4 the component is built for Java 17 and therefore needs a Studio and job runtime with Java 17 (Talend 8 or Talaxie).
+Since version 1.5 the component is built for Java 17 and therefore needs a Studio and job runtime with Java 17 (Talend 8 or Talaxie).
 
 ## Running the tests
 The JUnit test `TestGoogleAnalyticsManagement` runs real requests against the Google Analytics 4 API. It needs a Google service account (or user) JSON key file with read access to a GA4 property.
