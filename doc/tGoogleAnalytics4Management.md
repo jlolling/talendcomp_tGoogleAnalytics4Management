@@ -59,21 +59,31 @@ The component authenticates with a **JSON key file** only and creates a new clie
 
 ## Basic settings
 
-| Setting (UI label) | Internal name | Required | Default | Description |
-|---|---|---|---|---|
-| Key File (\*.json) | `JSON_KEY_FILE` | yes | – | Path to the JSON key file. The component fails at once if the file cannot be read. |
-| Schema Accounts | `SCHEMA_ACCOUNTS` | | fixed | Read-only schema of the flow *Accounts*, see [Accounts](#accounts). |
-| Schema Properties | `SCHEMA_PROPERTIES` | | fixed | Read-only schema of the flow *Properties*, see [Properties](#properties). |
-| Schema Dimensions | `SCHEMA_DIMENSIONS` | | fixed | Read-only schema of the flow *Dimensions*, see [Dimensions](#dimensions). |
-| Schema Metrics | `SCHEMA_METRICS` | | fixed | Read-only schema of the flow *Metrics*, see [Metrics](#metrics). |
+The column *Input* names the kind of field:
+
+| Input | Meaning |
+|---|---|
+| **Java code** (type) | Text field. The content is put into the generated job code as a Java expression of the given type: text in double quotes (`"country"`), numbers without. Context variables, `globalMap` values and method calls are possible (`context.my_value`). Optional fields can stay empty. |
+| **Check box** | On or off. |
+| **Schema** | Columns of an output flow. |
+
+Check boxes and schemas are fixed when the job code is generated and cannot be set by a context variable. Some fields are only visible under the conditions given in their description.
+
+| Setting (UI label) | Internal name | Input | Required | Default | Description |
+|---|---|---|---|---|---|
+| Key File (\*.json) | `JSON_KEY_FILE` | Java code (String, file path) | yes | – | Path to the JSON key file. The component fails at once if the file cannot be read. |
+| Schema Accounts | `SCHEMA_ACCOUNTS` | Schema | | fixed | Read-only schema of the flow *Accounts*, see [Accounts](#accounts). |
+| Schema Properties | `SCHEMA_PROPERTIES` | Schema | | fixed | Read-only schema of the flow *Properties*, see [Properties](#properties). |
+| Schema Dimensions | `SCHEMA_DIMENSIONS` | Schema | | fixed | Read-only schema of the flow *Dimensions*, see [Dimensions](#dimensions). |
+| Schema Metrics | `SCHEMA_METRICS` | Schema | | fixed | Read-only schema of the flow *Metrics*, see [Metrics](#metrics). |
 
 The component has no *Die on Error* option: every error stops the job.
 
 ## Advanced settings
 
-| Setting (UI label) | Internal name | Default | Description |
-|---|---|---|---|
-| Wait time (ms) between requests | `WAIT_TIME_BETWEEN_REQUESTS` | `800` | Pause after each step (accounts, properties, and each metadata request) to protect the API quota. Empty or `0` means 200 ms. |
+| Setting (UI label) | Internal name | Input | Default | Description |
+|---|---|---|---|---|
+| Wait time (ms) between requests | `WAIT_TIME_BETWEEN_REQUESTS` | Java code (number, used as long) | `800` | Pause after each step (accounts, properties, and each metadata request) to protect the API quota. Empty or `0` means 200 ms. |
 
 ## Output flows
 
