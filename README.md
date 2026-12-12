@@ -8,6 +8,11 @@ Differences to the former component (tGoogleAnalyticsInput):
 * Use for authorization only the json key file. This allows only by changing this file to switch from personal accounts to service accounts without changing the component configuration
 * We do not have the same function set as in the former component because Google has not fully developed the API for GA4 - it is still beta and by far not finished.
 
+## Documentation
+
+- [tGoogleAnalytics4Management](doc/tGoogleAnalytics4Management.md): output flows, settings, scenarios
+- Related: [tGoogleAnalytics4Input](https://github.com/jlolling/talendcomp_tGoogleAnalytics4Input/blob/master/doc/tGoogleAnalytics4Input.md) reads the reports
+
 ## Compatibility
 The component works with Talend Studio and with [Talaxie](https://talaxie.github.io/), the open source alternative to Talend Studio.
 Since version 1.5 the component is built for Java 17 and therefore needs a Studio and job runtime with Java 17 (Talend 8 or Talaxie).
