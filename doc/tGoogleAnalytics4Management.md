@@ -59,22 +59,27 @@ The component authenticates with a **JSON key file** only and creates a new clie
 
 ## Basic settings
 
-| Setting | Required | Description |
-|---|---|---|
-| Key File (\*.json) | yes | Path to the JSON key file. The component fails at once if the file cannot be read. |
-| Schema Accounts / Properties / Dimensions / Metrics | | Fixed, read-only schemas, see [Output flows](#output-flows). |
+| Setting (UI label) | Internal name | Required | Default | Description |
+|---|---|---|---|---|
+| Key File (\*.json) | `JSON_KEY_FILE` | yes | – | Path to the JSON key file. The component fails at once if the file cannot be read. |
+| Schema Accounts | `SCHEMA_ACCOUNTS` | | fixed | Read-only schema of the flow *Accounts*, see [Accounts](#accounts). |
+| Schema Properties | `SCHEMA_PROPERTIES` | | fixed | Read-only schema of the flow *Properties*, see [Properties](#properties). |
+| Schema Dimensions | `SCHEMA_DIMENSIONS` | | fixed | Read-only schema of the flow *Dimensions*, see [Dimensions](#dimensions). |
+| Schema Metrics | `SCHEMA_METRICS` | | fixed | Read-only schema of the flow *Metrics*, see [Metrics](#metrics). |
 
 The component has no *Die on Error* option: every error stops the job.
 
 ## Advanced settings
 
-| Setting | Default | Description |
-|---|---|---|
-| Wait time (ms) between requests | `800` | Pause after each step (accounts, properties, and each metadata request) to protect the API quota. Empty or `0` means 200 ms. |
+| Setting (UI label) | Internal name | Default | Description |
+|---|---|---|---|
+| Wait time (ms) between requests | `WAIT_TIME_BETWEEN_REQUESTS` | `800` | Pause after each step (accounts, properties, and each metadata request) to protect the API quota. Empty or `0` means 200 ms. |
 
 ## Output flows
 
 ### Accounts
+
+Flow *Accounts* (connector `ACCOUNTS`), schema `SCHEMA_ACCOUNTS`.
 
 | Column | Type | Description |
 |---|---|---|
@@ -87,6 +92,8 @@ The component has no *Die on Error* option: every error stops the job.
 | `ACCOUNT_IS_DELETED` | Boolean | Account is in the trash. Because the API does not list deleted accounts, this is always `false`. |
 
 ### Properties
+
+Flow *Properties* (connector `PROPERTIES`), schema `SCHEMA_PROPERTIES`.
 
 | Column | Type | Description |
 |---|---|---|
@@ -102,6 +109,8 @@ The component has no *Die on Error* option: every error stops the job.
 
 ### Dimensions
 
+Flow *Dimensions* (connector `DIMENSIONS`), schema `SCHEMA_DIMENSIONS`.
+
 | Column | Type | Description |
 |---|---|---|
 | `PROPERTY_ID` | Long | `0` for standard dimensions, otherwise the property of the custom dimension |
@@ -113,6 +122,8 @@ The component has no *Die on Error* option: every error stops the job.
 | `IS_CUSTOM` | Boolean | `true` for custom dimensions |
 
 ### Metrics
+
+Flow *Metrics* (connector `METRICS`), schema `SCHEMA_METRICS`.
 
 | Column | Type | Description |
 |---|---|---|
