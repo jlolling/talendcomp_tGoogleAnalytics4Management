@@ -69,6 +69,7 @@ public class TestGoogleAnalyticsManagement {
 	public void testCollectAccounts() throws Exception {
 		System.out.println("Collect Accounts...");
 		gm.collectAccounts();
+		gm.close();
 		int countAccounts = 0;
 		while (gm.next() && gm.hasCurrentAccount()) {
 			System.out.println("Account: " + gm.getCurrentAccount().getName() + " (" + gm.getCurrentAccount().getDisplayName() + ")");
@@ -86,6 +87,7 @@ public class TestGoogleAnalyticsManagement {
 		System.out.println("Collect Properties...");
 		gm.collectProperties();
 		int countProperties = 0;
+		gm.close();
 		while (gm.next()) {
 			if (gm.hasCurrentProperty()) {
 				System.out.println("Property: " + gm.getCurrentProperty().getId() + " (" + gm.getCurrentProperty().getDisplayName() + ")");
@@ -105,6 +107,7 @@ public class TestGoogleAnalyticsManagement {
 		gm.collectProperties();
 		System.out.println("Collect Dimension and Metrics...");
 		gm.collectDimensionAndMetrics();
+		gm.close();
 		int countDimensions = 0;
 		int countMetrics = 0;
 		int countAccounts = 0;

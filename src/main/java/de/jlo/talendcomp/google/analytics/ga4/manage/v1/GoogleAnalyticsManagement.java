@@ -48,8 +48,8 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 
 	private static final Map<String, GoogleAnalyticsManagement> clientCache = new HashMap<String, GoogleAnalyticsManagement>();
 	private AnalyticsAdminServiceClient analyticsAdmin = null;
-	private List<DimensionWrapper> listDimensionsMetadata = new ArrayList<>();
-	private List<MetricWrapper> listMetricMetadata = new ArrayList<>();
+	private List<DimensionWrapper> listDimensionsMetadata = null;
+	private List<MetricWrapper> listMetricMetadata = null;
 	private List<AccountWrapper> listAccounts;
 	private List<PropertyWrapper> listProperties;
 	private int currentIndex = 0;
@@ -124,6 +124,8 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 	private int currentAttempt = 0;
 	
 	public void collectDimensionAndMetrics() throws Exception {
+		listDimensionsMetadata = new ArrayList<>();
+		listMetricMetadata = new ArrayList<>();
 		collectDimensionAndMetrics(0l);
 		if (listProperties == null) {
 			throw new IllegalStateException("No properties collected before. We need properties to filter the custom metrics");
@@ -319,12 +321,6 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 		info("Close clients");
 		shutdownClient(analyticsAdmin);
 		analyticsAdmin = null;
-		maxRows = 0;
-		currentIndex = 0;
-		listAccounts = null;
-		listProperties = null;
-		listDimensionsMetadata = null;
-		listMetricMetadata = null;
 		super.close();
 	}
 
