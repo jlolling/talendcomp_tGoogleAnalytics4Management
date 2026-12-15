@@ -14,4 +14,29 @@
 	globalMap.put("<%=cid%>_PROPERTIES_NB_LINE", countProperties_<%=cid%>);
 	globalMap.put("<%=cid%>_DIMENSIONS_NB_LINE", countDimensions_<%=cid%>);
 	globalMap.put("<%=cid%>_METRICS_NB_LINE", countMetrics_<%=cid%>);
-	
+	// Take care the output flows contains all received items
+	String counterErrors_<%=cid%> = null;
+	if (expectedCountAccounts_<%=cid%> != countAccounts_<%=cid%>) {
+		if (counterErrors_<%=cid%> == null) {
+			counterErrors_<%=cid%> = "";
+		}
+		counterErrors_<%=cid%> = counterErrors_<%=cid%> + "\nFlow contains incorrect number of accounts: expected=" + expectedCountAccounts_<%=cid%> + " <> in flow=" + countAccounts_<%=cid%>);
+	}
+	if (expectedCountProperties_<%=cid%> != countProperties_<%=cid%>) {
+		if (counterErrors_<%=cid%> == null) {
+			counterErrors_<%=cid%> = "";
+		}
+		counterErrors_<%=cid%> = counterErrors_<%=cid%> + "\nFlow contains incorrect number of properties: expected=" + expectedCountProperties_<%=cid%> + " <> in flow=" + countProperties_<%=cid%>);
+	}	
+	if (expectedCountDimensions_<%=cid%> != countDimensions_<%=cid%>) {
+		if (counterErrors_<%=cid%> == null) {
+			counterErrors_<%=cid%> = "";
+		}
+		counterErrors_<%=cid%> = counterErrors_<%=cid%> + "\nFlow contains incorrect number of dimensions: expected=" + expectedCountDimensions_<%=cid%> + " <> in flow=" + countDimensions_<%=cid%>);
+	}	
+	if (expectedCountMetrics_<%=cid%> != countMetrics_<%=cid%>) {
+		if (counterErrors_<%=cid%> == null) {
+			counterErrors_<%=cid%> = "";
+		}
+		counterErrors_<%=cid%> = counterErrors_<%=cid%> + "\nFlow contains incorrect number of metrics: expected=" + expectedCountMetrics_<%=cid%> + " <> in flow=" + countMetrics_<%=cid%>);
+	}	

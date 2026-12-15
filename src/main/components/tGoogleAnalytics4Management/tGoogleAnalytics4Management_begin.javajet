@@ -59,23 +59,31 @@
 		globalMap.put("<%=cid%>_ERROR_MESSAGE", e.getMessage());
 		throw e;
     }
+	int expectedCountAccounts_<%=cid%> = 0;
 	try {
 		<%=cid%>.collectAccounts();
+		expectedCountAccounts_<%=cid%> = <%=cid%>.getCountAccounts();
 	} catch (Exception e) {
 		globalMap.put("<%=cid%>_ERROR_MESSAGE", e.getMessage());
 		throw e;
     }	
+	int expectedCountProperties_<%=cid%> = 0;
 <%	if (connPropertiesName != null || connDimensionsName != null || connMetricsName != null) { %>
 	try {
 		<%=cid%>.collectProperties();
+		expectedCountProperties_<%=cid%> = <%=cid%>.getCountProperties();
 	} catch (Exception e) {
 		globalMap.put("<%=cid%>_ERROR_MESSAGE", e.getMessage());
 		throw e;
     }	
 <%	} %>
+	int expectedCountDimensions_<%=cid%> = 0;
+	int expectedCountMetrics_<%=cid%> = 0;
 <%	if (connDimensionsName != null || connMetricsName != null) { %>
 	try {
 		<%=cid%>.collectDimensionAndMetrics();
+		expectedCountDimensions_<%=cid%> = <%=cid%>.getCountDimensions();
+		expectedCountMetrics_<%=cid%> = <%=cid%>.getCountMetrics();
 	} catch (Exception e) {
 		globalMap.put("<%=cid%>_ERROR_MESSAGE", e.getMessage());
 		throw e;
@@ -86,10 +94,8 @@
     int countProperties_<%=cid%> = 0;
     int countDimensions_<%=cid%> = 0;
     int countMetrics_<%=cid%> = 0;
-    int countCustomDimensions_<%=cid%> = 0;
-    int countCustomMetrics_<%=cid%> = 0;
     while (<%=cid%>.next()) {
-		// loop through all elements
+		// loop over all elements
 <%  if (connAccountsName != null) { %>
 		if (<%=cid%>.hasCurrentAccount()) {
 		    <%=connAccountsName%> = new <%=connAccountsName%>Struct();

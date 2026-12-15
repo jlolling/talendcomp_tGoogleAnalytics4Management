@@ -1,5 +1,6 @@
 package de.jlo.talendcomp.google.analytics.ga4.manage.v1;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
 
@@ -66,6 +67,7 @@ public class TestGoogleAnalyticsManagement {
 
 	@Test
 	public void testCollectAccounts() throws Exception {
+		System.out.println("Collect Accounts...");
 		gm.collectAccounts();
 		int countAccounts = 0;
 		while (gm.next() && gm.hasCurrentAccount()) {
@@ -73,11 +75,15 @@ public class TestGoogleAnalyticsManagement {
 			countAccounts++;
 		}
 		assertTrue("No accounts received", countAccounts > 0);
+		int expectedAccounts = gm.getCountAccounts();
+		assertEquals("Number of accounts in flow is incorrect", expectedAccounts,  countAccounts);
 	}
 
 	@Test
 	public void testCollectProperties() throws Exception {
+		System.out.println("Collect Accounts...");
 		gm.collectAccounts();
+		System.out.println("Collect Properties...");
 		gm.collectProperties();
 		int countProperties = 0;
 		while (gm.next()) {
@@ -87,15 +93,22 @@ public class TestGoogleAnalyticsManagement {
 			}
 		}
 		assertTrue("No properties received", countProperties > 0);
+		int expectedProperties = gm.getCountProperties();
+		assertEquals("Number of properties in flow is incorrect", expectedProperties,  countProperties);
 	}
 
 	@Test
 	public void testCollectDimensionsAndMetrics() throws Exception {
+		System.out.println("Collect Accounts...");
 		gm.collectAccounts();
+		System.out.println("Collect Properties...");
 		gm.collectProperties();
+		System.out.println("Collect Dimension and Metrics...");
 		gm.collectDimensionAndMetrics();
 		int countDimensions = 0;
 		int countMetrics = 0;
+		int countAccounts = 0;
+		int countProperties = 0;
 		while (gm.next()) {
 			if (gm.hasCurrentDimension()) {
 				countDimensions++;
@@ -103,10 +116,26 @@ public class TestGoogleAnalyticsManagement {
 			if (gm.hasCurrentMetric()) {
 				countMetrics++;
 			}
+			if (gm.hasCurrentAccount()) {
+				countAccounts++;
+			}
+			if (gm.hasCurrentProperty()) {
+				countProperties++;
+			}
 		}
+		int expectedAccounts = gm.getCountAccounts();
+		int expectedProperties = gm.getCountProperties();
+		int expectedDimensions = gm.getCountDimensions();
+		int expectedMetrics = gm.getCountMetrics();
 		System.out.println("Dimensions: " + countDimensions + ", metrics: " + countMetrics);
 		assertTrue("No dimensions received", countDimensions > 0);
 		assertTrue("No metrics received", countMetrics > 0);
+		assertTrue("No accounts received", countAccounts > 0);
+		assertTrue("No properties received", countProperties > 0);
+		assertEquals("Number of accounts in flow is incorrect", expectedAccounts,  countAccounts);
+		assertEquals("Number of properties in flow is incorrect", expectedProperties,  countProperties);
+		assertEquals("Number of dimensions in flow is incorrect", expectedDimensions,  countDimensions);
+		assertEquals("Number of metrics in flow is incorrect", expectedMetrics,  countMetrics);
 	}
 
 }

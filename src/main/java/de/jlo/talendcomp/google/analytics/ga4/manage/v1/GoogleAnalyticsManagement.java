@@ -47,8 +47,6 @@ import de.jlo.talendcomp.google.analytics.ga4.manage.PropertyWrapper;
 public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 
 	private static final Map<String, GoogleAnalyticsManagement> clientCache = new HashMap<String, GoogleAnalyticsManagement>();
-	private int expectedCountDimensions = 0;
-	private int expectedCountMetrics = 0;
 	private AnalyticsAdminServiceClient analyticsAdmin = null;
 	private List<DimensionWrapper> listDimensionsMetadata = new ArrayList<>();
 	private List<MetricWrapper> listMetricMetadata = new ArrayList<>();
@@ -172,18 +170,16 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 		if (responseMetadata == null) {
 			throw new Exception("No metadata response received!");
 		}
-		expectedCountDimensions = responseMetadata.getDimensionsCount();
-		setMaxRows(expectedCountDimensions);
-		expectedCountMetrics = responseMetadata.getMetricsCount();
-		setMaxRows(expectedCountMetrics);
 		info("Dimensions for propertyId: " + propertyId);
 		List<DimensionMetadata> listD = responseMetadata.getDimensionsList();
 		for (DimensionMetadata d : listD) {
 			if (propertyId == 0 || (propertyId > 0 && d.getCustomDefinition())) {
 				DimensionWrapper w = new DimensionWrapper(d);
 				w.setPropertyId(propertyId);
-				listDimensionsMetadata.add(w);
-				info("* " + w.toString());
+				if (listDimensionsMetadata.contains(w) == false) {
+					listDimensionsMetadata.add(w);
+					info("* " + w.toString());
+				}
 			}
 		}
 		info("Metrics for propertyId: " + propertyId);
@@ -192,11 +188,44 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 			if (propertyId == 0 || (propertyId > 0 && m.getCustomDefinition())) {
 				MetricWrapper w = new MetricWrapper(m);
 				w.setPropertyId(propertyId);
-				listMetricMetadata.add(w);
-				info("* " + w.toString());
+				if (listMetricMetadata.contains(w) == false) {
+					listMetricMetadata.add(w);
+					info("* " + w.toString());
+				}
 			}
 		}
 		Thread.sleep(waitMillisBetweenRequests);
+		// setMaxRows checks if the given number is higher then maxRows
+		setMaxRows(listDimensionsMetadata.size());
+		setMaxRows(listMetricMetadata.size());
+	}
+	
+	public int getCountAccounts() {
+		if (listAccounts == null) {
+			return 0;
+		}
+		return listAccounts.size();
+	}
+	
+	public int getCountProperties() {
+		if (listProperties == null) {
+			return 0;
+		}
+		return listProperties.size();
+	}
+	
+	public int getCountDimensions() {
+		if (listDimensionsMetadata == null) {
+			return 0;
+		}
+		return listDimensionsMetadata.size();
+	}
+	
+	public int getCountMetrics() {
+		if (listMetricMetadata == null) {
+			return 0;
+		}
+		return listMetricMetadata.size();
 	}
 	
 	private void setMaxRows(int rows) {
@@ -290,6 +319,12 @@ public class GoogleAnalyticsManagement extends GoogleAnalyticsBase {
 		info("Close clients");
 		shutdownClient(analyticsAdmin);
 		analyticsAdmin = null;
+		maxRows = 0;
+		currentIndex = 0;
+		listAccounts = null;
+		listProperties = null;
+		listDimensionsMetadata = null;
+		listMetricMetadata = null;
 		super.close();
 	}
 
