@@ -76,6 +76,14 @@
 			<artifactId>perfmark-api</artifactId>
 			<version>0.27.0</version>
 		</dependency>
+		<dependency>
+			<!-- runs the javajet templates in the tests (Test*Templates*,
+			Test*Generated) -->
+			<groupId>io.github.jlolling</groupId>
+			<artifactId>mock-talend-javajet</artifactId>
+			<version>1.0</version>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
